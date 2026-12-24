@@ -1,22 +1,22 @@
 {
   "apiVersion": "mcptier/v1",
   "name": "browser-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "status": "published",
-  "summary": "浏览器自动化 MCP 服务，提供页面导航与内容抓取工具；0.1.3 为不联网的协议占位实现。",
+  "summary": "浏览器自动化 MCP 服务，提供页面导航与内容抓取工具；0.1.4 为不联网的协议占位实现。",
   "repository": "McpTier/browser-mcp",
-  "manifestUrl": "https://raw.githubusercontent.com/McpTier/browser-mcp/v0.1.3/mcptier.json",
-  "publishedAt": "2026-12-24T09:20:02.820Z",
+  "manifestUrl": "https://raw.githubusercontent.com/McpTier/browser-mcp/v0.1.4/mcptier.json",
+  "publishedAt": "2026-12-24T09:46:56.145Z",
   "npmPackage": "@mcptier/browser-mcp",
-  "npmIntegrity": "sha512-aCzUHz+m8T0Qj/nHzLpoAayQ7RnvWAPDAp8iY6+4+7dOMd+t4UBDUbu7Mu+8y9VMudM/2qr39LMpFZ86xV6trw==",
-  "gitTag": "v0.1.3",
-  "gitCommit": "167896b815de2f5af1b49f4c78fc3fd15eeff8f5d615ded03483b67a7d17b475",
-  "manifestSha256": "2d8f4057df813680acab7d545259270a694fa52cfb631f6ff0a63d83fc2bb2b2",
+  "npmIntegrity": "sha512-PS+TvMIJTXeSnGe5zHEERBBFZnLSXrzxXcH2mvZJXduqFLJGUd4QDmCNqp6/ayg29fUd31blri6Nqs05CE9GMQ==",
+  "gitTag": "v0.1.4",
+  "gitCommit": "3c2c4146b35a7b5067fadf2eeeff427ee8bf6615115d794401d2f105657e77d9",
+  "manifestSha256": "2b34080267f808700f505c9b02ee57234dae0b6c4134992c40cb38ac5ef8d2b0",
   "install": {
     "command": "npx",
     "args": [
       "-y",
-      "@mcptier/browser-mcp@0.1.3"
+      "@mcptier/browser-mcp@0.1.4"
     ]
   }
 }
