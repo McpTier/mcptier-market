@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcptier.dev/schema/mcptier.schema.json",
+  "title": "McpTier MCP server manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "mcptier/v1" },
+    "kind": { "const": "McpServer" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "description"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "version": { "$ref": "#/$defs/semver" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+        "license": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "homepage": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "tags": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" }
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["transport", "runtime", "command", "args", "entry"],
+      "properties": {
+        "transport": { "enum": ["stdio", "sse", "streamable-http"] },
+        "runtime": { "enum": ["node", "bun", "deno", "python"] },
+        "runtimeVersion": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "command": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "entry": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" },
+        "requiredEnv": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/requiredEnv" }
+        },
+        "tools": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tool" }
+        },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "network": { "type": "array", "items": { "type": "string" } },
+            "filesystem": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocolVersion": { "type": "string", "minLength": 1, "pattern": "\\S" },
+            "clients": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "requiredEnv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "required", "description"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "required": { "type": "boolean" },
+        "description": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,63}$" },
+        "description": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      }
+    }
+  }
+}
